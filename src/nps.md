@@ -1,10 +1,11 @@
----
-theme: cotton
----
+<nav>
+  <a href="./">Introduction</a> |
+  <a href="./nps">National Parks Visitation</a> |
+  <a href="./economy">Economic Contributions</a>
+</nav>
 
-# National Parks Visitation in 2024
+# Bubble Map of Annual Recreation Visits at National Parks 2025
 
-Explore national parks across the United States and compare their recreational visitation in 2024.
 
 <iframe
   width="100%"
@@ -14,7 +15,7 @@ Explore national parks across the United States and compare their recreational v
 </iframe>
 
 
-
+# Annual Recreation Visits across Three Regions
 <iframe
   width="100%"
   height="626"

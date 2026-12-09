@@ -15,7 +15,7 @@ An exploration of the relationship between national park tourism, visitor spendi
 
 ---
 
-# Project Premise
+# Project Topic: National Parks
 
 This project examines the relationship between national park visitation and economic activity across selected states in three National Park Service regions: Alaska, Intermountain, and Pacific West.
 
@@ -25,19 +25,6 @@ The central premise is that national park visitation represents more than recrea
 
 The project uses data visualization to explore differences in visitor activity and economic outcomes, identify patterns among economic indicators, and examine the relationships between visitor spending, employment, and economic output.
 
-# Research Objectives
-
-The project focuses on three primary objectives:
-
-1. **Examine visitation and visitor spending:** Explore differences in recreation visits and visitor spending across the selected states and regions.
-
-2. **Explore economic contributions:** Examine how visitor spending relates to employment, labor income, value added, and economic output.
-
-3. **Compare economic patterns:** Identify similarities and differences among states and regions and explore the strength of relationships between visitor activity and economic indicators.
-
-Ultimately, the project aims to illustrate how national park visitation contributes to economic activity and how these contributions differ geographically.
-
----
 
 # Background: National Parks and Their Economic Significance
 
@@ -92,13 +79,9 @@ The data is organized at the state level, allowing comparisons between individua
 
 The three regional groupings represent the selected states included in the project rather than a complete inventory of every state within each National Park Service region.
 
----
+--
 
-# Explore the Project
-
-The following pages present the interactive visualizations and analysis developed for this project.
-
-## National Parks Visitation
+<!-- ## National Parks Visitation
 
 Explore recreation visitation across U.S. national parks and compare visitor activity through interactive geographic visualizations.
 
@@ -108,4 +91,4 @@ Explore recreation visitation across U.S. national parks and compare visitor act
 
 Examine visitor spending, employment, labor income, value added, and economic output across the selected states and regions.
 
-[Explore Economic Contributions →](./economy)
+[Explore Economic Contributions →](./economy) -->
