@@ -13,7 +13,7 @@ import * as Plot from "@observablehq/plot";
 import * as topojson from "npm:topojson-client";
 ```
 
-## 1. Load National Park Service Data
+<!-- ## 1. Load National Park Service Data -->
 
 ```js
 const api = "GPmnJ9MjRnmpKgBLCrWcBdrpcGczc9wCTnqHd8Gb";
@@ -114,7 +114,7 @@ const parksWithVisits = parks.map(park => {
 });
 ```
 
-## 3. Load US State Boundaries
+<!-- ## 3. Load US State Boundaries -->
 
 ```js
 const us = await d3.json(
@@ -136,9 +136,7 @@ display(
     subtitle: "Larger circles represent parks with more recreational visits",
     width: 900,
     height: 550,
-    projection: {
-      type: "albers-usa"
-    },
+    projection: "albers-usa",
     style: {
       background: "#dcecf2",
       color: "#40534b"
@@ -151,7 +149,7 @@ display(
       }),
       Plot.dot(
         parksWithVisits.filter(d =>
-          d.visits !== null && d.visits > 0
+          Number.isFinite(d.visits) && d.visits > 0
         ),
         {
           x: "lon",
