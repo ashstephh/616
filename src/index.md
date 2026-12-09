@@ -20,7 +20,7 @@ Utilizing data from the National Park Service website, I was able to analyze eco
 The central premise is that national park visitation represents more than recreational activity. 
 
 
-# Introduction: National Parks
+## Introduction: National Parks
 
 National parks are a vital resource in a country. They preserve culutral and hisotrical sites for visitors to come and enjoy, as well as an economic hub for the communities it resides in. Through its recreation and tourism opportunities, national parks attract millions of visitors every year.The National Park Service (NPS) tracks recreation visitation and estimates the economic contributions associated with visitor spending. These contributions help demonstrate how national parks function as both conservation resources and economic assets.
 
@@ -30,7 +30,7 @@ National parks are a vital resource in a country. They preserve culutral and his
 
 The project primarily draws on publicly available data published by the National Park Service (NPS), specifically its 2024 National Park Visitor Spending Effects Report and 2024 Statistical Abstract.
 
-## 1. NPS Intregrated Resources Management Applications Portal
+## NPS Intregrated Resources Management Applications Portal
 
 The NPS IRMA portal allows users to generate a variety of visitor reports from national level to park speicfic data. I utilized their Annual Visitation reports to pull Annual recreation visits By Region, Park and Year. The portal allows you to query public visitor statistics to your liking.
 
