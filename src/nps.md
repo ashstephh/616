@@ -1,9 +1,21 @@
 
+---
+theme: cotton
+---
+
+# National Parks Visitation in 2024
+
+Explore national parks across the United States and compare their recreational visitation in 2024. Larger circles represent parks with more visitors. Hover over a circle to see the park name and visitation count.
+
+```js
 import * as d3 from "npm:d3";
 import * as Plot from "@observablehq/plot";
 import * as topojson from "npm:topojson-client";
+```
 
-// 1. NPS API
+## National Park Visitation Map
+
+```js
 const api = "GPmnJ9MjRnmpKgBLCrWcBdrpcGczc9wCTnqHd8Gb";
 
 const npsResponse = await fetch(
@@ -20,17 +32,15 @@ if (!npsResponse.ok) {
 }
 
 const npsData = await npsResponse.json();
+```
 
-// 2. Load CSV files
+```js
 const visitationData = await FileAttachment(
   "data/NPS Project Data - Sheet10 (1).csv"
 ).csv();
+```
 
-const nps_region = await FileAttachment(
-  "src/nps_region.csv"
-).csv();
-
-// 3. Clean visitation data
+```js
 const normalize = s => String(s || "")
   .toLowerCase()
   .normalize("NFD")
@@ -43,8 +53,9 @@ const lookup = new Map(
     Number(String(d["Recreational Visits 2024"]).replace(/,/g, ""))
   ])
 );
+```
 
-// 4. Park name aliases
+```js
 const aliases = {
   "Denali National Park & Preserve": "Denali NP & PRES",
   "Gates Of The Arctic National Park & Preserve": "Gates of the Arctic NP & PRES",
@@ -58,8 +69,9 @@ const aliases = {
   "Redwood National and State Parks": "Redwood NP",
   "Wrangell - St Elias National Park & Preserve": "Wrangell-St. Elias NP & PRES"
 };
+```
 
-// 5. Retrieve national parks
+```js
 const parks = npsData.data
   .filter(d =>
     [
@@ -80,10 +92,10 @@ const parks = npsData.data
     Number.isFinite(d.lat) &&
     Number.isFinite(d.lon)
   );
+```
 
-// 6. Combine park and visitation data
+```js
 const parksWithVisits = parks.map(park => {
-
   let visits;
 
   if (park.park === "Sequoia & Kings Canyon National Parks") {
@@ -93,13 +105,26 @@ const parksWithVisits = parks.map(park => {
   } else {
     const csvName = aliases[park.park];
 
-    if (csvName) {
-      visits = lookup.get(normalize(csvName));
-    } else {
-      visits = lookup.get(normalize(park.park)) ??
+    visits = csvName
+      ? lookup.get(normalize(csvName))
+      : lookup.get(normalize(park.park)) ??
         lookup.get(normalize(
           park.park.replace(" National Park", "")
         ));
+
+    if (!Number.isFinite(visits)) {
+      const match = visitationData.find(d =>
+        normalize(park.park.replace(" National Park", ""))
+          .startsWith(normalize(d["Park Name"])) ||
+        normalize(d["Park Name"])
+          .startsWith(normalize(park.park.replace(" National Park", "")))
+      );
+
+      if (match) {
+        visits = Number(
+          String(match["Recreational Visits 2024"]).replace(/,/g, "")
+        );
+      }
     }
   }
 
@@ -107,10 +132,10 @@ const parksWithVisits = parks.map(park => {
     ...park,
     visits: Number.isFinite(visits) ? visits : null
   };
-
 });
+```
 
-// 7. Load US map boundaries
+```js
 const us = await d3.json(
   "https://cdn.jsdelivr.net/npm/us-atlas@3/states-10m.json"
 );
@@ -119,17 +144,16 @@ const states = topojson.feature(
   us,
   us.objects.states
 );
+```
 
-// 8. Interactive national parks map
+```js
 display(
   Plot.plot({
     title: "National Parks Visitation in 2024",
-    subtitle: "Larger circles represent parks with more recreational visits",
+    subtitle: "Circle size represents recreational visits",
     width: 900,
     height: 550,
-    projection: {
-      type: "albers-usa"
-    },
+    projection: "albers-usa",
     style: {
       background: "#dcecf2",
       color: "#40534b"
@@ -137,7 +161,7 @@ display(
     marks: [
       Plot.geo(states, {
         fill: "#e5eadc",
-        stroke: "#ffffff",
+        stroke: "white",
         strokeWidth: 1
       }),
       Plot.dot(
@@ -160,43 +184,38 @@ display(
     ]
   })
 );
+```
 
-// 9. Cleaned national parks visitation table
-display(
-  Inputs.table(
-    parksWithVisits,
-    {
-      columns: ["park", "parkCode", "visits"],
-      header: {
-        park: "National Park",
-        parkCode: "Park Code",
-        visits: "2024 Recreational Visits"
-      }
-    }
-  )
-);
+## Regional Visitation Comparison
 
-// 10. Clean regional visitation data
+```js
+const nps_region = await FileAttachment(
+  "data/nps_region.csv"
+).csv();
+```
+
+```js
 const regionalTotals = d3.rollups(
   nps_region,
   rows => d3.sum(rows, d =>
-    Number(
-      String(d["Recreation Visits"]).replace(/,/g, "")
-    ) || 0
+    Number(String(d["Recreation Visits"]).replace(/,/g, "")) || 0
   ),
   d => d.Region
-).map(([Region, Visits]) => ({
+)
+.map(([Region, Visits]) => ({
   Region,
   Visits
-})).filter(d =>
+}))
+.filter(d =>
   [
     "Alaska Region",
     "Intermountain Region",
     "Pacific West"
   ].includes(d.Region)
 );
+```
 
-// 11. Regional visitation bar chart
+```js
 display(
   Plot.plot({
     title: "Total Annual Recreation Visits by Region",
@@ -204,28 +223,26 @@ display(
     width: 800,
     height: 500,
     marginLeft: 90,
-    x: {
-      label: null
-    },
     y: {
       label: "Total Recreation Visits",
       grid: true,
       tickFormat: "~s"
     },
+    x: {
+      label: null
+    },
     color: {
       legend: false
     },
     marks: [
-      Plot.barY(
-        regionalTotals,
-        {
-          x: "Region",
-          y: "Visits",
-          fill: "#25856b",
-          tip: true
-        }
-      ),
+      Plot.barY(regionalTotals, {
+        x: "Region",
+        y: "Visits",
+        fill: "#25856b",
+        tip: true
+      }),
       Plot.ruleY([0])
     ]
   })
 );
+```
