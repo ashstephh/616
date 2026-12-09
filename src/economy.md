@@ -29,5 +29,5 @@ Explore national parks across the United States and compare their recreational v
   width="100%"
   height="626"
   frameborder="0"
-  src="https://observablehq.com/embed/890d5e540545e09f@92?cells=jobs&api_key=630026b2bc67cdb483b5bd9ec8ba8a786478c3d0">
+  src="https://observablehq.com/embed/890d5e540545e09f@129?cells=dotplot&api_key=630026b2bc67cdb483b5bd9ec8ba8a786478c3d0">
 </iframe>
