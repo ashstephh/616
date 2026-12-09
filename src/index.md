@@ -3,7 +3,7 @@ toc: false
 ---
 
 <div class="hero">
-  <h1>616</h1>
+  <h1>National Parks</h1>
   <h2>Welcome to your new app! Edit&nbsp;<code style="font-size: 90%;">src/index.md</code> to change this page.</h2>
   <a href="https://observablehq.com/framework/getting-started">Get started<span style="display: inline-block; margin-left: 0.25rem;">↗︎</span></a>
 </div>
@@ -109,3 +109,20 @@ Here are some ideas of things you could try…
 }
 
 </style>
+# My Visualization Dashboard
+
+<div class="card">
+
+${
+  Plot.plot({
+    marks: [
+      Plot.barY(
+        [{name: "A", value: 20},
+         {name: "B", value: 40}],
+        {x: "name", y: "value"}
+      )
+    ]
+  })
+}
+
+</div>np
