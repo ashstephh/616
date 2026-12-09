@@ -1,3 +1,39 @@
+display(
+    parkMap = Plot.plot({
+  width: 900,
+  height: 550,
 
-<iframe width="100%" height="566" frameborder="0"
-  src="https://observablehq.com/embed/f665e27ff1ade759@222?cells=parkMap"></iframe>
+  projection: "albers-usa",
+
+  style: {
+    background: "#dcecf2",
+    color: "#40534b"
+  },
+
+  marks: [
+    Plot.geo(states, {
+      fill: "#e5eadc",
+      stroke: "#ffffff",
+      strokeWidth: 1
+    }),
+  
+  Plot.dot(parksWithVisits, {
+  x: "lon",
+  y: "lat",
+
+  //r: d => Math.sqrt(d.visits) * 2,
+  r: d => Math.sqrt(d.visits) / 3,
+  fill: "#25856b",
+  fillOpacity: 0.8,
+  stroke: "white",
+  strokeWidth: 1.2,
+
+  tip: true,
+
+  title: d =>
+    `${d.park}
+2024 Recreation Visits: ${d.visits.toLocaleString()}`
+})
+  ]
+})
+);
