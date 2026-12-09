@@ -14,7 +14,7 @@
 
 # Project Topic: National Parks
 
-Through this project, I aim to analysis the relationships between visitor data and economic outcomes for National parks in the US. My aim is to focus on three regions and analyze the impact that visitors have had on the economy from a local to state level.
+Through this project, I aim to analyze the relationships between visitor data and economic outcomes for National parks in the US. My aim is to focus on three regions and analyze the impact that visitors have had on the economy from a local to state level.
 Utilizing data from the National Park Service website, I was able to analyze economic activuty such as visitor spending, employment and several other important factors.
 
 The central premise is that national park visitation represents more than recreational activity. 
