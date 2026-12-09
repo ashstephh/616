@@ -19,9 +19,9 @@ Explore national parks across the United States and compare their recreational v
 # Tree Map of Jobs by State
 <iframe
   width="100%"
-  height="626"
+  height="721"
   frameborder="0"
-  src="https://observablehq.com/embed/890d5e540545e09f@92?cells=jobs&api_key=630026b2bc67cdb483b5bd9ec8ba8a786478c3d0">
+  src="https://observablehq.com/embed/890d5e540545e09f@104?cells=jobs&api_key=630026b2bc67cdb483b5bd9ec8ba8a786478c3d0"></iframe>">
 </iframe>
 
 
