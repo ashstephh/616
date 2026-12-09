@@ -13,7 +13,7 @@ import * as Plot from "@observablehq/plot";
 import * as topojson from "npm:topojson-client";
 ```
 
-## National Park Visitation Map
+## National Parks Visitation Map
 
 ```js
 const api = "GPmnJ9MjRnmpKgBLCrWcBdrpcGczc9wCTnqHd8Gb";
@@ -41,18 +41,18 @@ const visitationData = await FileAttachment(
 ```
 
 ```js
+const lookup = new Map(
+  visitationData.map(d => [
+    String(d["Park Name"]).toLowerCase().trim(),
+    Number(String(d["Recreational Visits 2024"]).replace(/,/g, ""))
+  ])
+);
+
 const normalize = s => String(s || "")
   .toLowerCase()
   .normalize("NFD")
   .replace(/[\u0300-\u036f]/g, "")
   .replace(/[^a-z0-9]/g, "");
-
-const lookup = new Map(
-  visitationData.map(d => [
-    normalize(d["Park Name"]),
-    Number(String(d["Recreational Visits 2024"]).replace(/,/g, ""))
-  ])
-);
 ```
 
 ```js
@@ -111,21 +111,6 @@ const parksWithVisits = parks.map(park => {
         lookup.get(normalize(
           park.park.replace(" National Park", "")
         ));
-
-    if (!Number.isFinite(visits)) {
-      const match = visitationData.find(d =>
-        normalize(park.park.replace(" National Park", ""))
-          .startsWith(normalize(d["Park Name"])) ||
-        normalize(d["Park Name"])
-          .startsWith(normalize(park.park.replace(" National Park", "")))
-      );
-
-      if (match) {
-        visits = Number(
-          String(match["Recreational Visits 2024"]).replace(/,/g, "")
-        );
-      }
-    }
   }
 
   return {
@@ -150,7 +135,7 @@ const states = topojson.feature(
 display(
   Plot.plot({
     title: "National Parks Visitation in 2024",
-    subtitle: "Circle size represents recreational visits",
+    subtitle: "Larger circles represent parks with more visitors",
     width: 900,
     height: 550,
     projection: "albers-usa",
@@ -161,7 +146,7 @@ display(
     marks: [
       Plot.geo(states, {
         fill: "#e5eadc",
-        stroke: "white",
+        stroke: "#ffffff",
         strokeWidth: 1
       }),
       Plot.dot(
@@ -174,7 +159,7 @@ display(
           r: d => Math.sqrt(d.visits) / 3,
           fill: "#25856b",
           fillOpacity: 0.8,
-          stroke: "white",
+          stroke: "#ffffff",
           strokeWidth: 1.2,
           tip: true,
           title: d =>
@@ -186,7 +171,25 @@ display(
 );
 ```
 
-## Regional Visitation Comparison
+## National Parks Visitation Data
+
+```js
+display(
+  Inputs.table(
+    parksWithVisits,
+    {
+      columns: ["park", "parkCode", "visits"],
+      header: {
+        park: "National Park",
+        parkCode: "Park Code",
+        visits: "2024 Recreational Visits"
+      }
+    }
+  )
+);
+```
+
+## Total Annual Recreation Visits by Region
 
 ```js
 const nps_region = await FileAttachment(
@@ -223,26 +226,30 @@ display(
     width: 800,
     height: 500,
     marginLeft: 90,
+    x: {
+      label: null
+    },
     y: {
       label: "Total Recreation Visits",
       grid: true,
       tickFormat: "~s"
     },
-    x: {
-      label: null
-    },
     color: {
       legend: false
     },
     marks: [
-      Plot.barY(regionalTotals, {
-        x: "Region",
-        y: "Visits",
-        fill: "#25856b",
-        tip: true
-      }),
+      Plot.barY(
+        regionalTotals,
+        {
+          x: "Region",
+          y: "Visits",
+          fill: "#25856b",
+          tip: true
+        }
+      ),
       Plot.ruleY([0])
     ]
   })
 );
 ```
+
