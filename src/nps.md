@@ -1,3 +1,4 @@
+<link rel = "stylesheet" href = "style.css">
 <nav>
   <a href="./">Introduction</a> |
   <a href="./nps">National Parks Visitation</a> |
@@ -24,5 +25,5 @@
   frameborder="0"
   src="https://observablehq.com/embed/890d5e540545e09f@88?cells=region&api_key=630026b2bc67cdb483b5bd9ec8ba8a786478c3d0">
 </iframe>
-    I made a simple bar chart filtering in the three regions I wanted to analyze: Alaskan Region, Pacific West, and Intermountain Region. Based on the visualization, the Intermountain Region pulls in the highest number of annual visitors for that year, with the Pacific West leading second.
 
+  I created a bar chart for this visualization to analyze how the annual recreation visits are divided by Region. I am focusing on three regions.The Intermountain Region leads in recreation visits.

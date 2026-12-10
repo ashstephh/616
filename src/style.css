@@ -1,0 +1,135 @@
+* { 
+    margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+  } 
+  
+  body { 
+    font-family: 'Arial', sans-serif; 
+    color: #2d3b32; 
+    background-color: #f4f8f5;
+    line-height: 1.6; 
+    padding: 20px; 
+  } 
+  
+  h1, h2, h3 { 
+    font-family: 'Arial', sans-serif; 
+    font-weight: 700; 
+    line-height: 1.3; 
+    color: #143622; 
+  } 
+  
+  h1 { 
+    font-size: 28px; 
+    margin-bottom: 15px; 
+    border-bottom: 3px solid #1b7a43; 
+    padding-bottom: 5px; 
+  } 
+  
+  h2 { 
+    font-size: 20px; 
+    margin-bottom: 15px; 
+    color: #1e4d31; 
+  } 
+  
+  h3 { 
+    font-size: 18px; 
+    margin-bottom: 15px; 
+    color: #2a6341; 
+  } 
+  
+  p { 
+    font-family: 'Arial', sans-serif; 
+    font-size: 16px; 
+    color: #46594d; 
+    margin-bottom: 20px; 
+    text-align: justify; 
+  } 
+  
+  a { 
+    color: #198754; 
+    text-decoration: none; 
+    font-weight: 600; 
+    transition: color 0.3s ease; 
+  } 
+  
+  a:hover { 
+    color: #0f5132; 
+    text-decoration: underline; 
+  } 
+  
+  .container { 
+    max-width: 800px; 
+    margin: 0 auto; 
+    padding: 40px; 
+    background-color: #ffffff; 
+    box-shadow: 0 4px 12px rgba(20, 54, 34, 0.1); 
+    border-radius: 8px; 
+  } 
+  
+  .container img { 
+    max-width: 100%; 
+    height: auto; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(20, 54, 34, 0.1); 
+    margin-top: 20px; 
+  } 
+  
+  /* Utility spacing classes */ 
+  .mb-4 { margin-bottom: 1.5rem; } 
+  .mb-5 { margin-bottom: 3rem; } 
+  .mt-2 { margin-top: 0.5rem; } 
+  .py-5 { padding-top: 3rem; padding-bottom: 3rem; } 
+  
+  /* Responsive text alignment */ 
+  .text-right { text-align: right; } 
+  
+  /* Image style */ 
+  img { 
+    width: 100%; 
+    border-radius: 8px; 
+    box-shadow: 0 4px 12px rgba(20, 54, 34, 0.1); 
+  } 
+  
+  /* Navigation bar */ 
+  .navbar { 
+    margin-top: 20px; 
+  } 
+  
+  .navbar a { 
+    margin: 0 12px; 
+    text-decoration: none; 
+    color: #143622; 
+  } 
+  
+  .navbar a:hover { 
+    color: #198754;
+    text-decoration: underline; 
+  } 
+  
+  /* Visualization containers */ 
+  .plot-container { 
+    background: #ffffff; 
+    padding: 20px; 
+    margin-bottom: 30px; 
+    border-radius: 10px; 
+    box-shadow: 0 2px 8px rgba(20, 54, 34, 0.08); 
+  } 
+  
+  .plot-container h2 { 
+    margin-top: 0; 
+  } 
+  
+  iframe { 
+    width: 100%; 
+    height: 650px; 
+    border: none; 
+  } 
+  
+  /* Footer */ 
+  footer { 
+    text-align: center; 
+    padding: 20px; 
+    color: #5c7364; 
+  }
+  

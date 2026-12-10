@@ -1,7 +1,7 @@
 
 
 # National Parks: Annual Visitation and Economic Contributions
-
+<link rel = "stylesheet" href = "style.css">
 
 <nav>
   <a href="./">Introduction</a> |

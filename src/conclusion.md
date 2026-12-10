@@ -1,3 +1,4 @@
+<link rel = "stylesheet" href = "style.css">
 <nav>
   <a href="./">Introduction</a> |
   <a href="./nps">National Parks Visitation</a> |
@@ -23,6 +24,6 @@ https://observablehq.com/@d3/gallery
 
 google.com
 
-
+<img src = https://rvbusiness.com/wp-content/uploads/2023/12/National-Parks-Service.jpeg alt = "NPS Logo">
 
 
