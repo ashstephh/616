@@ -2,6 +2,7 @@
   <a href="./">Introduction</a> |
   <a href="./nps">National Parks Visitation</a> |
   <a href="./economy">Economic Contributions</a>
+   <a href="./conclusion">Economic Contributions</a>
 </nav>
 
 # Bubble Map of Annual Recreation Visits at National Parks 2025

@@ -2,8 +2,8 @@
   <a href="./">Introduction</a> |
   <a href="./nps">National Parks Visitation</a> |
   <a href="./economy">Economic Contributions</a>
+   <a href="./conclusion">Economic Contributions</a>
 </nav>
-
 # Scatterplot of Visitor Spending vs Recreation Visits by Jobs
 
 
